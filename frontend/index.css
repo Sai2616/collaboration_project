@@ -1,85 +1,150 @@
-
-/* Remove default spacing */
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
-/* Body styling */
 body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 32px 16px;
+    display: grid;
+    place-items: center;
     font-family: Arial, sans-serif;
-    background-color: #e8efff;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    height: 100vh;
+    color: #172033;
+    background:
+        radial-gradient(ellipse at 12% 10%, rgba(196, 212, 255, 0.55), transparent 38%),
+        #f4f7ff;
 }
 
-/* Login box */
-.login-container {
-    background-color: white;
-    width: 350px;
-    padding: 30px;
-    border-radius: 10px;
-
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+.registration-card {
+    width: min(100%, 440px);
+    padding: 40px;
+    border: 1px solid #e8ecf5;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 20px 60px rgba(37, 58, 105, 0.1);
 }
 
-/* Heading */
-h2 {
-    text-align: center;
-    margin-bottom: 25px;
-    color: #333;
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 24px;
+    border-radius: 12px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 700;
 }
 
-/* Labels */
+.eyebrow {
+    margin: 0 0 8px;
+    color: #53698f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+h1 {
+    margin: 0;
+    color: #172033;
+    font-size: clamp(26px, 6vw, 32px);
+    letter-spacing: -0.035em;
+}
+
+.intro {
+    margin: 10px 0 28px;
+    color: #667085;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+form {
+    display: grid;
+    gap: 18px;
+}
+
+.field {
+    display: grid;
+    gap: 8px;
+}
+
 label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
+    color: #344054;
+    font-size: 14px;
+    font-weight: 600;
 }
 
-/* Input fields */
 input {
     width: 100%;
-    padding: 12px;
-    margin-bottom: 20px;
-
-    border: 1px solid #ccc;
-    border-radius: 5px;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1px solid #d5dbea;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #172033;
+    font: inherit;
+    font-size: 15px;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
-/* Login button */
+input::placeholder {
+    color: #98a2b3;
+}
+
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
 button {
-    width: 100%;
-    padding: 12px;
-
-    background-color: #2563eb;
-    color: white;
-
-    border: none;
-    border-radius: 5px;
-
+    min-height: 50px;
+    margin-top: 4px;
+    border: 0;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
     cursor: pointer;
-    font-size: 16px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    transition: background-color 150ms ease, transform 150ms ease;
 }
 
-/* Button hover effect */
 button:hover {
-    background-color: #1d4ed8;
+    background: #1d4ed8;
 }
 
-/* Sign up text */
-p {
-    text-align: center;
-    margin-top: 20px;
+button:active {
+    transform: translateY(1px);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 3px;
+}
+
+.sign-in-prompt {
+    margin: 24px 0 0;
+    color: #667085;
     font-size: 14px;
+    text-align: center;
 }
 
 a {
-    color: #2563eb;
+    color: #1d4ed8;
+    font-weight: 700;
     text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .registration-card {
+        padding: 30px 24px;
+    }
 }

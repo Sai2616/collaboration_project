@@ -1,34 +1,98 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Login Form</title>
-
-    <!-- Connecting CSS file -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7ff">
+    <title>Create your account</title>
     <link rel="stylesheet" href="index.css">
 </head>
 
 <body>
+    <main class="registration-card">
+        <div class="brand-mark" aria-hidden="true">C</div>
+        <p class="eyebrow">WELCOME TO COLLABORATION</p>
+        <h1>Create your account</h1>
+        <p class="intro">Get started by filling in the details below.</p>
 
-    <div class="login-container">
+        <form method="post">
+            <div class="field">
+                <label for="full-name">Full name</label>
+                <input
+                    id="full-name"
+                    name="fullName"
+                    type="text"
+                    placeholder="Your name"
+                    autocomplete="name"
+                    required
+                >
+            </div>
 
-        <h2>Login</h2>
+            <div class="field">
+                <label for="email">Email address</label>
+                <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
 
-        <form>
+            <div class="field">
+                <label for="password">Password</label>
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    placeholder="At least 8 characters"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+            </div>
 
-            <label>Email</label>
-            <input type="email" placeholder="Enter your email">
+            <div class="field">
+                <label for="confirm-password">Confirm password</label>
+                <input
+                    id="confirm-password"
+                    name="confirmPassword"
+                    type="password"
+                    placeholder="Enter your password again"
+                    autocomplete="new-password"
+                    minlength="8"
+                    required
+                >
+            </div>
 
-            <label>Password</label>
-            <input type="password" placeholder="Enter your password">
-
-            <button type="submit">Login</button>
-
-            <p>Don't have an account? <a href="#">Sign Up</a></p>
-
+            <button type="submit">Create account</button>
         </form>
 
-    </div>
+        <p class="sign-in-prompt">Already have an account? <a href="#">Sign in</a></p>
+    </main>
+    <script>
+        const password = document.querySelector("#password");
+        const confirmPassword = document.querySelector("#confirm-password");
+        const form = document.querySelector("form");
 
+        function validatePasswordMatch() {
+            confirmPassword.setCustomValidity(
+                confirmPassword.value && confirmPassword.value !== password.value
+                    ? "Passwords do not match."
+                    : ""
+            );
+        }
+
+        password.addEventListener("input", validatePasswordMatch);
+        confirmPassword.addEventListener("input", validatePasswordMatch);
+        form.addEventListener("submit", (event) => {
+            validatePasswordMatch();
+            if (!confirmPassword.validity.valid) {
+                event.preventDefault();
+                confirmPassword.reportValidity();
+            }
+        });
+    </script>
 </body>
 </html>
